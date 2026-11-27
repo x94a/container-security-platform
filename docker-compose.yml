@@ -1,0 +1,24 @@
+services:
+  postgres:
+    image: postgres:15-alpine
+    container_name: csp_postgres
+    environment:
+      POSTGRES_USER: csp_user
+      POSTGRES_PASSWORD: csp_password
+      POSTGRES_DB: csp_db
+    ports:
+      - "5432:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    mem_limit: 512m
+    cpus: "1.0"
+    restart: unless-stopped
+    networks:
+      - csp_net
+
+volumes:
+  pgdata:
+
+networks:
+  csp_net:
+    driver: bridge

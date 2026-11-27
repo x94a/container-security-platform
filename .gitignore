@@ -1,0 +1,14 @@
+# Dependencies
+node_modules/
+
+# Environment variables & secrets
+.env
+*.env
+
+# Quarantine & temporary uploaded archives
+backend/src/quarantine/*
+!backend/src/quarantine/.gitkeep
+
+# Logs
+*.log
+npm-debug.log*
